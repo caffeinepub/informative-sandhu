@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Informative Sandhu — Deep Space Design System
+   Palette: cosmic black, electric teal, midnight blue, gold
+   ============================================================ */
+
+/* ── Fraunces (Display) ── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Outfit (Body) ── */
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Deep space dark theme — single mode */
+    --background:    0.08 0.015 265;
+    --foreground:    0.93 0.03  265;
+    --card:          0.12 0.022 265;
+    --card-foreground: 0.93 0.03 265;
+    --popover:       0.10 0.018 265;
+    --popover-foreground: 0.93 0.03 265;
+
+    /* Primary: electric teal/cyan */
+    --primary:          0.72 0.18  200;
+    --primary-foreground: 0.08 0.015 265;
+
+    /* Secondary: midnight navy */
+    --secondary:          0.18 0.04 265;
+    --secondary-foreground: 0.85 0.06 200;
+
+    /* Muted */
+    --muted:           0.16 0.025 265;
+    --muted-foreground: 0.55 0.05  265;
+
+    /* Accent: cosmic gold */
+    --accent:          0.78 0.16  82;
+    --accent-foreground: 0.08 0.015 265;
+
+    /* Destructive */
+    --destructive:     0.64 0.22  25;
+    --destructive-foreground: 0.98 0 0;
+
+    /* Borders / inputs */
+    --border: 0.28 0.06 265;
+    --input:  0.20 0.04 265;
+    --ring:   0.72 0.18 200;
+
+    /* Charts */
+    --chart-1: 0.72 0.18  200;
+    --chart-2: 0.78 0.16  82;
+    --chart-3: 0.62 0.20  280;
+    --chart-4: 0.68 0.15  160;
+    --chart-5: 0.58 0.22  30;
+
+    /* Sidebar */
+    --sidebar:                  0.10 0.018 265;
+    --sidebar-foreground:       0.93 0.03  265;
+    --sidebar-primary:          0.72 0.18  200;
+    --sidebar-primary-foreground: 0.08 0.015 265;
+    --sidebar-accent:           0.78 0.16  82;
+    --sidebar-accent-foreground: 0.08 0.015 265;
+    --sidebar-border:           0.28 0.06  265;
+    --sidebar-ring:             0.72 0.18  200;
+  }
+
+  /* Force dark theme always */
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, oklch(0.14 0.04 265 / 0.6) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, oklch(0.14 0.03 280 / 0.5) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 90%, oklch(0.12 0.02 200 / 0.4) 0%, transparent 50%);
+  }
+}
+
+/* ── Custom utilities ── */
+@layer utilities {
+  /* Glow effects */
+  .glow-teal {
+    text-shadow:
+      0 0 20px oklch(0.72 0.18 200 / 0.8),
+      0 0 40px oklch(0.72 0.18 200 / 0.4),
+      0 0 80px oklch(0.72 0.18 200 / 0.2);
+  }
+
+  .glow-gold {
+    text-shadow:
+      0 0 20px oklch(0.78 0.16 82 / 0.8),
+      0 0 40px oklch(0.78 0.16 82 / 0.4);
+  }
+
+  .card-glow {
+    box-shadow:
+      0 0 0 1px oklch(0.72 0.18 200 / 0.15),
+      0 4px 24px oklch(0.08 0.015 265 / 0.8),
+      0 0 40px oklch(0.72 0.18 200 / 0.06) inset;
+  }
+
+  .card-glow-gold {
+    box-shadow:
+      0 0 0 1px oklch(0.78 0.16 82 / 0.2),
+      0 4px 24px oklch(0.08 0.015 265 / 0.8),
+      0 0 40px oklch(0.78 0.16 82 / 0.07) inset;
+  }
+
+  .card-glow-purple {
+    box-shadow:
+      0 0 0 1px oklch(0.62 0.20 280 / 0.2),
+      0 4px 24px oklch(0.08 0.015 265 / 0.8),
+      0 0 40px oklch(0.62 0.20 280 / 0.07) inset;
+  }
+
+  /* Star field noise texture overlay */
+  .starfield-bg {
+    background-image:
+      radial-gradient(1px 1px at 15% 25%, oklch(0.9 0.05 260 / 0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 15%, oklch(0.85 0.08 200 / 0.5) 0%, transparent 100%),
+      radial-gradient(2px 2px at 72% 42%, oklch(0.95 0.04 80 / 0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 68%, oklch(0.9 0.06 260 / 0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 75%, oklch(0.88 0.05 200 / 0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 60% 85%, oklch(0.92 0.07 80 / 0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5%  55%, oklch(0.85 0.04 280 / 0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 95% 30%, oklch(0.9  0.05 200 / 0.4) 0%, transparent 100%);
+  }
+
+  /* Section divider line */
+  .cosmic-divider {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      oklch(0.72 0.18 200 / 0.5) 30%,
+      oklch(0.78 0.16 82 / 0.7) 50%,
+      oklch(0.72 0.18 200 / 0.5) 70%,
+      transparent
+    );
+  }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: oklch(0.08 0.015 265); }
+::-webkit-scrollbar-thumb { background: oklch(0.28 0.06 265); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: oklch(0.72 0.18 200 / 0.5); }
